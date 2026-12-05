@@ -477,6 +477,7 @@
     "reports": "Ce qui fonctionne",
     "catches": "Communauté",
     "hatches": "Guide des éclosions",
+    "guides": "Guides de pêche",
     "account": "Mon compte",
     "aboutHeading": "À propos",
     "wholesale": "Vente en gros",
@@ -694,9 +695,19 @@
     "signInToVote": "Connectez-vous pour voter",
     "voteOwnContent": "Vous ne pouvez pas voter pour votre propre rapport"
   },
+  "Guides": {
+    "title": "Guides de pêche à la mouche",
+    "metaDescription": "Des guides pratiques, en langage simple : les familles de mouches, la présentation de la mouche sèche, le bas de ligne et la pointe, et la remise à l'eau.",
+    "kicker": "Apprendre",
+    "intro": "De courts guides pratiques pour les pêcheurs qui débutent ou qui veulent revoir les bases. Ils parlent de technique et de matériel en termes généraux ; consultez toujours la réglementation officielle de pêche du plan d'eau que vous visez.",
+    "read": "Lire le guide",
+    "back": "Tous les guides",
+    "more": "Autres guides",
+    "related": "À la recherche de ce qui éclot en ce moment ? Consultez le guide des éclosions."
+  },
   "Construction": {
-    "label": "Site en construction.",
-    "body": "On ouvre le 1er mars, avec tous les patrons de retour en stock. D'ici là tout affiche « en rupture » — la boutique n'est pas morte, elle n'est simplement pas encore ouverte. Entre-temps :",
+    "label": "Ouverture de la boutique le 1er mars.",
+    "body": "Tous les patrons seront de retour en stock à l'ouverture. D'ici là tout affiche « en rupture » — la boutique n'est pas morte, elle n'est simplement pas encore ouverte. Entre-temps :",
     "cta": "consultez le calendrier d'éclosions →"
   },
   "Consent": {
@@ -717,7 +728,7 @@
     "officerBody": "Kevin Caron est responsable de la protection des renseignements personnels à La Moucherie. Pour poser une question, consulter ou corriger vos renseignements, ou retirer un consentement, écrivez-nous par le {link}.",
     "contactLink": "formulaire de contact",
     "adsTitle": "Publicité et témoins (cookies)",
-    "adsBody1": "Certaines pages de contenu et de navigation (accueil, catalogue et listes des plans d'eau, guide des éclosions) affichent des publicités diffusées par Google AdSense. Aucune publicité n'apparaît sur les pages du panier, du paiement, des commandes, du compte, de la connexion ni de l'administration, et le script publicitaire de Google n'y est pas chargé.",
+    "adsBody1": "Certaines pages de contenu et de navigation (le guide des éclosions et les guides de pêche) affichent des publicités diffusées par Google AdSense. Aucune publicité n'apparaît sur les pages du panier, du paiement, des commandes, du compte, de la connexion ni de l'administration, et le script publicitaire de Google n'y est pas chargé.",
     "adsBody2": "Rien de Google n'est chargé avant que vous fassiez un choix dans la bannière affichée à votre première visite.",
     "adsAcceptTitle": "Si vous acceptez",
     "adsAcceptBody": "Google peut utiliser des témoins et des identifiants semblables pour vous montrer des publicités personnalisées selon votre navigation, mesurer les publicités et prévenir la fraude.",

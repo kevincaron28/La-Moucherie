@@ -33,6 +33,9 @@ export async function generateMetadata({
   return {
     title: t("metaTitle", { water: name }),
     description: pick(water.descriptionFr, water.descriptionEn, locale).slice(0, 160),
+    // A short generated description plus a product grid: too little original
+    // text to be worth indexing. Revisit when a water gets a real write-up.
+    robots: { index: false, follow: true },
   };
 }
 

@@ -126,6 +126,11 @@ export function Footer() {
                   {t("hatches")}
                 </Link>
               </li>
+              <li>
+                <Link href="/guides" className="hover:text-cream">
+                  {t("guides")}
+                </Link>
+              </li>
             </ul>
           </div>
 

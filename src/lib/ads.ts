@@ -11,19 +11,17 @@ export const ADS_SECTION_ID = "advertising-and-cookies";
 export type AdChoice = "granted" | "denied";
 
 /**
- * Content and browsing pages only — an allowlist, so a new route never gets ads
+ * Pages with several hundred words of original text only (hatch guide, fishing
+ * guides). The home page, catalogue and listings never load ads. An allowlist, so a new route never gets ads
  * by accident. Paths are locale-less (next-intl's usePathname strips /fr, /en).
  * Everything else — product pages, cart, checkout, orders, account, sign-in,
  * admin, forms, community submissions — never loads the ad script.
  */
 const AD_ROUTES: RegExp[] = [
-  /^\/$/,
-  /^\/shop$/,
-  /^\/shop\/species\/[^/]+$/,
-  /^\/shop\/water$/,
-  /^\/shop\/water\/[^/]+$/,
   /^\/hatches$/,
   /^\/hatches\/[^/]+$/,
+  /^\/guides$/,
+  /^\/guides\/[^/]+$/,
 ];
 
 export function adsAllowedOn(pathname: string): boolean {
