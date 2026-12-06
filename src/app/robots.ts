@@ -8,6 +8,8 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
+      // Named explicitly so the AdSense crawler is never caught by a rule above.
+      { userAgent: "Mediapartners-Google", allow: "/" },
       {
         userAgent: "*",
         allow: "/",
@@ -18,6 +20,8 @@ export default function robots(): MetadataRoute.Robots {
           "/*/account",
           "/*/checkout",
           "/*/cart",
+          "/*/order",
+          "/*/orders",
           "/*/admin",
           "/*/newsletter",
           "/api/",

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SPECIES_SLUGS } from "@/lib/angling";
 import { INSECT_ARTICLES } from "@/lib/insect-articles";
+import { GUIDES } from "@/lib/guides";
 import { routing } from "@/i18n/routing";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,16 +14,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/shop",
     "/shop/water",
-    "/shop/finder",
-    "/reports",
-    "/reports/submit",
-    "/catches",
     "/hatches",
+    "/guides",
     "/about",
     "/contact",
     "/faq",
-    "/wholesale",
-    "/ambassadors",
     "/shipping",
     "/privacy",
   ];
@@ -85,27 +81,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // Named Waters
-  const waters = await prisma.fishingWater.findMany({
-    select: { slug: true, updatedAt: true },
-  });
-  const waterEntries: MetadataRoute.Sitemap = [];
-  for (const w of waters) {
+  // Editorial guides
+  const guideEntries: MetadataRoute.Sitemap = [];
+  for (const g of GUIDES) {
     for (const locale of routing.locales) {
-      waterEntries.push({
-        url: `${baseUrl}/${locale}/shop/water/${w.slug}`,
-        lastModified: w.updatedAt,
-        changeFrequency: "weekly",
-        priority: 0.7,
+      guideEntries.push({
+        url: `${baseUrl}/${locale}/guides/${g.slug}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
       });
     }
   }
+
+  // Named water pages are left out on purpose: they are noindex (a short
+  // description and a product grid is thin content). Pages marked noindex
+  // (reports, catches, finder, wholesale, ambassadors) are left out too.
 
   return [
     ...staticEntries,
     ...productEntries,
     ...speciesEntries,
     ...insectEntries,
-    ...waterEntries,
+    ...guideEntries,
   ];
 }

@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "HatchReport" });
-  return { title: t("title"), description: t("intro") };
+  return { title: t("title"), description: t("intro"), robots: { index: false, follow: true } };
 }
 
 /** Keys the client form needs, flattened so it stays a single component. */

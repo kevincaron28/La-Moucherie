@@ -477,6 +477,7 @@
     "reports": "What's working",
     "catches": "Community",
     "hatches": "Hatch guide",
+    "guides": "Fishing guides",
     "account": "My account",
     "aboutHeading": "About",
     "wholesale": "Wholesale",
@@ -694,9 +695,19 @@
     "signInToVote": "Sign in to vote",
     "voteOwnContent": "You can't vote for your own report"
   },
+  "Guides": {
+    "title": "Fly-fishing guides",
+    "metaDescription": "Practical, plain-language fly-fishing guides: fly families, dry-fly presentation, leaders and tippet, and releasing fish well.",
+    "kicker": "Learn",
+    "intro": "Short, practical guides written for anglers who are starting out or who want to tidy up the basics. They cover technique and gear in general terms; always check the official fishing regulations for the water you plan to fish.",
+    "read": "Read the guide",
+    "back": "All guides",
+    "more": "More guides",
+    "related": "Looking for what is hatching right now? See the hatch guide."
+  },
   "Construction": {
-    "label": "Site under construction.",
-    "body": "We open March 1st with every pattern back in stock. Everything reads \"out of stock\" until then — the shop isn't gone, it just hasn't opened yet. In the meantime:",
+    "label": "Shop opening March 1st.",
+    "body": "Every pattern will be back in stock at the opening. Everything reads \"out of stock\" until then — the shop isn't gone, it just hasn't opened yet. In the meantime:",
     "cta": "read the hatch chart →"
   },
   "Consent": {
@@ -717,7 +728,7 @@
     "officerBody": "Kevin Caron is responsible for the protection of personal information at La Moucherie. To ask a question, see or correct your information, or withdraw a consent, write to us through the {link}.",
     "contactLink": "contact form",
     "adsTitle": "Advertising and cookies",
-    "adsBody1": "Some content and browsing pages (home page, catalogue and waters listings, hatch guide) show ads served by Google AdSense. Ads never appear on the cart, checkout, payment, order, account, sign-in or admin pages, and the Google ad script is not loaded there.",
+    "adsBody1": "Some content and browsing pages (the hatch guide and the fishing guides) show ads served by Google AdSense. Ads never appear on the cart, checkout, payment, order, account, sign-in or admin pages, and the Google ad script is not loaded there.",
     "adsBody2": "Nothing from Google is loaded until you make a choice in the banner shown on your first visit.",
     "adsAcceptTitle": "If you accept",
     "adsAcceptBody": "Google may use cookies and similar identifiers to show you personalised ads based on your browsing, and to measure ads and prevent fraud.",
