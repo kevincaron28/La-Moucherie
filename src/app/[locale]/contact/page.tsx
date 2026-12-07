@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
+const CONTACT_EMAIL = "kevincaron28@gmail.com";
+
 export default function ContactPage() {
   const t = useTranslations("Contact");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -45,6 +47,16 @@ export default function ContactPage() {
     <div className="mx-auto max-w-xl px-4 py-16 sm:px-6">
       <h1 className="font-display text-3xl font-semibold text-forest">{t("title")}</h1>
       <p className="mt-3 text-ink/70">{t("subtitle")}</p>
+      <p className="mt-2 text-sm text-ink/70">
+        {t("emailDirect")}{" "}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="font-medium text-forest underline underline-offset-2 hover:text-rust"
+        >
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {reasons.map((r) => (
