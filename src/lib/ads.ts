@@ -28,3 +28,15 @@ export function adsAllowedOn(pathname: string): boolean {
   const p = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   return AD_ROUTES.some((re) => re.test(p));
 }
+
+/**
+ * Inline script for the root layout's <head>, run before the AdSense loader
+ * (src/components/AdHead.tsx). Ads are non-personalised until the visitor
+ * accepts, and no ad is requested outside AD_ROUTES (pauseAdRequests): the
+ * loader is on every public page so the AdSense reviewer finds it, but ads
+ * still only show on the long-text pages.
+ */
+export function adsConfigScript(): string {
+  const routes = JSON.stringify(AD_ROUTES.map((re) => re.source));
+  return `(function(){try{var q=window.adsbygoogle=window.adsbygoogle||[];var c=null;try{c=localStorage.getItem(${JSON.stringify(CONSENT_KEY)})}catch(e){}if(c!=="granted")q.requestNonPersonalizedAds=1;var p=location.pathname.replace(/^\\/(fr|en)(?=\\/|$)/,"")||"/";if(p.length>1)p=p.replace(/\\/$/,"");var ok=${routes}.some(function(r){return new RegExp(r).test(p)});if(!ok)q.pauseAdRequests=1}catch(e){}})();`;
+}
