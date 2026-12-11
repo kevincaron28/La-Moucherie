@@ -10,7 +10,7 @@ import { CartProvider } from "@/lib/cart-context";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AdConsent } from "@/components/AdConsent";
-import { ADSENSE_CLIENT } from "@/lib/ads";
+import { ADSENSE_CLIENT, adsConfigScript } from "@/lib/ads";
 import { ConstructionBanner } from "@/components/ConstructionBanner";
 import "../globals.css";
 
@@ -68,8 +68,8 @@ export async function generateMetadata({
       description: t("description"),
       images: ["/brand/logo-512.png"],
     },
-    // AdSense site verification. Only a <meta> tag: the ad script itself loads
-    // after consent, and only on ad routes (src/components/AdConsent.tsx).
+    // AdSense site verification. The loader itself is in <head> on public
+    // pages (src/components/AdHead.tsx), set up by adsConfigScript below.
     other: {
       "google-adsense-account": ADSENSE_CLIENT,
     },
@@ -94,6 +94,10 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
+      <head>
+        {/* Before the AdSense loader: non-personalised until Accept, paused off ad routes. */}
+        <script dangerouslySetInnerHTML={{ __html: adsConfigScript() }} />
+      </head>
       <body className="flex min-h-full flex-col bg-parchment text-ink">
         <NextIntlClientProvider>
           <SessionProvider>

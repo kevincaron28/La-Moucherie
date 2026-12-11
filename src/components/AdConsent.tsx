@@ -4,7 +4,6 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
-  ADSENSE_SRC,
   ADS_SECTION_ID,
   CONSENT_CHANGE_EVENT,
   CONSENT_KEY,
@@ -13,12 +12,13 @@ import {
   type AdChoice,
 } from "@/lib/ads";
 
-type AdsWindow = Window & { adsbygoogle?: unknown[] & { requestNonPersonalizedAds?: number } };
+type AdsWindow = Window & { adsbygoogle?: unknown[] & { pauseAdRequests?: number } };
 
-// What the ad script was loaded with in this page load. Auto ads cannot be
-// unloaded, so a later change of choice or a move onto a no-ads route reloads
-// the page instead of leaving a script running that should not be.
-let loadedWith: AdChoice | null = null;
+// The loader is already in <head> (AdHead), set up by adsConfigScript for the
+// choice and route of the first page load. Auto ads cannot be re-set on the
+// fly, so a change between personalised and non-personalised reloads the page,
+// as does moving from an ad route onto a no-ads route.
+let firstLoad: { personalised: boolean; allowed: boolean } | null = null;
 
 function readChoice(): AdChoice | null {
   try {
@@ -81,22 +81,21 @@ export function AdConsent() {
   const allowed = adsAllowedOn(pathname);
 
   useEffect(() => {
-    if (!choice) return;
-    if (!allowed || (loadedWith && loadedWith !== choice)) {
-      if (loadedWith) window.location.reload();
+    const personalised = choice === "granted";
+    if (!firstLoad) {
+      firstLoad = { personalised, allowed };
       return;
     }
-    if (loadedWith) return;
-    loadedWith = choice;
-    const w = window as AdsWindow;
-    w.adsbygoogle = w.adsbygoogle || [];
-    // Must be set before the loader is inserted.
-    if (choice === "denied") w.adsbygoogle.requestNonPersonalizedAds = 1;
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = ADSENSE_SRC;
-    s.crossOrigin = "anonymous";
-    document.head.appendChild(s);
+    if (firstLoad.personalised !== personalised || (firstLoad.allowed && !allowed)) {
+      window.location.reload();
+      return;
+    }
+    if (!firstLoad.allowed && allowed) {
+      // Arrived on an ad route by client navigation: let ads be requested.
+      const w = window as AdsWindow;
+      if (w.adsbygoogle) w.adsbygoogle.pauseAdRequests = 0;
+      firstLoad.allowed = true;
+    }
   }, [choice, allowed]);
 
   // Pre-choice banner only where ads can load, so it never covers cart/checkout/

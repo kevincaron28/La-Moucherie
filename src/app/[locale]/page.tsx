@@ -10,6 +10,7 @@ import { HATCHES } from "@/lib/hatches";
 import { LETTER_RATE_CENTS } from "@/lib/shipping";
 import { formatPrice } from "@/lib/format";
 import type { Locale } from "@/i18n/routing";
+import { AdHead } from "@/components/AdHead";
 
 // No dynamic segment here, so this route would otherwise be fully static-
 // generated at build time and frozen until the next deploy — wrong for a
@@ -81,6 +82,7 @@ export default async function HomePage({
 
   return (
     <>
+      <AdHead />
       <section className="relative overflow-hidden bg-parchment">
         {/* A hand-drawn river line, not a stock texture — the same kind of
             line you'd sketch showing someone where to fish. */}
